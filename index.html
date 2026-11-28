@@ -19,35 +19,30 @@ nav{display:flex;gap:7px;padding:7px;border:1px solid var(--line);background:rgb
 main{padding:25px 0 60px}.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin:12px 0 24px}.hero-copy,.hero-art,.panel,.feature-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(19,52,45,.92),rgba(9,28,25,.94));border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-copy{padding:34px}.hero-copy:after{content:"۞";position:absolute;right:20px;bottom:-62px;font-size:230px;color:#d7b9780b;pointer-events:none}.hero h1{font:600 clamp(35px,5vw,58px)/1.05 'Playfair Display',serif;margin:13px 0 12px;max-width:600px}.hero h1 span{color:var(--gold2)}.hero p{color:var(--muted);line-height:1.7;max-width:540px;font-size:14px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:12px;padding:11px 15px;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#d7b97880;background:#ffffff10}.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17251e;border:0;font-weight:700}.hero-art{display:grid;place-items:center;min-height:260px;background:radial-gradient(circle at center,#285c4a 0,#15382f 43%,#0a211d 76%)}.orbit{width:190px;height:190px;border:1px solid #d7b97855;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 65px #d7b97812,inset 0 0 45px #d7b97810;animation:float 7s ease-in-out infinite}.orbit:before,.orbit:after{content:"";position:absolute;inset:13px;border:1px dashed #d7b97855;border-radius:50%}.orbit:after{inset:-12px;border-style:solid;opacity:.35}.orbit span{font:48px 'Amiri',serif;color:var(--gold2);text-shadow:0 0 24px #e6c98b66}.orbit-label{position:absolute;bottom:25px;color:#d9c99f;font-size:10px;letter-spacing:3px;text-transform:uppercase}
 @keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
 
-/* Unified premium 3D depth system across the whole interface */
+/* Unified premium 3D depth system — artwork removed */
 .hero-art-3d{
-  perspective:1200px;transform-style:preserve-3d;isolation:isolate;
-  padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;
-  background:radial-gradient(ellipse at 50% 38%,rgba(53,124,94,.34),transparent 58%),linear-gradient(145deg,#102e27,#071c19 82%);
-  transition:box-shadow .35s ease,border-color .35s ease;
+  min-height:280px;perspective:1200px;transform-style:preserve-3d;isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;
+  padding:28px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 43%,rgba(53,124,94,.42),transparent 58%),linear-gradient(145deg,#12372e,#071c19 82%);
+  border:1px solid rgba(215,185,120,.28);border-radius:24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.08);
+  transition:box-shadow .3s ease,border-color .3s ease;
 }
-.bismillah-heading{position:relative;z-index:4;text-align:center;padding:1px 4px 3px;transform:translateZ(30px)}
-.bismillah-arabic{display:block;color:#f5dfaa;font:700 clamp(24px,3vw,34px)/1.6 'Amiri',serif;text-shadow:0 2px 14px rgba(226,193,123,.32)}
-.bismillah-translation{display:block;color:#d6c49a;font-size:8px;font-weight:700;letter-spacing:2.1px;margin-top:2px}
-.art-frame{
-  width:100%;position:relative;overflow:hidden;aspect-ratio:485/349;
-  border-radius:17px;transform-style:preserve-3d;border:1px solid rgba(215,185,120,.34);
-  background:#08231d;box-shadow:0 25px 55px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.12);
-  transition:transform .18s ease-out,box-shadow .25s ease;will-change:transform;
+.bismillah-panel:before,.bismillah-panel:after{
+  content:"";position:absolute;width:205px;height:205px;border:1px solid rgba(215,185,120,.23);
+  border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(5px);
+  box-shadow:0 0 42px rgba(215,185,120,.08),inset 0 0 28px rgba(215,185,120,.035);
+  pointer-events:none;
 }
-.bismillah-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;
-  transform:translateZ(1px);filter:saturate(.98) contrast(1.06);
-  user-select:none;-webkit-user-drag:none}
-.art-glow{position:absolute;inset:-35%;pointer-events:none;z-index:2;
-  background:linear-gradient(115deg,transparent 35%,rgba(255,245,205,.16) 48%,rgba(255,255,255,.025) 53%,transparent 65%);
-  transform:translateX(-55%) rotate(8deg);transition:transform .75s ease;mix-blend-mode:screen}
-.art-depth-ring{position:absolute;width:42%;aspect-ratio:1;left:50%;top:43%;
-  transform:translate(-50%,-50%) translateZ(32px);border:1px solid rgba(230,203,142,.2);
-  border-radius:50%;box-shadow:0 0 35px rgba(215,185,120,.09),inset 0 0 22px rgba(215,185,120,.05);pointer-events:none}
-.hero-art-3d.is-tilting{box-shadow:0 30px 75px rgba(0,0,0,.35),0 0 35px rgba(215,185,120,.09)}
-.hero-art-3d.is-tilting .art-glow{transform:translateX(55%) rotate(8deg)}
-
-/* All major surfaces have the same subtle dimensional language. */
+.bismillah-panel:after{width:174px;height:174px;border-style:dashed;opacity:.8}
+.bismillah-ornament{position:absolute;top:23px;right:25px;color:rgba(215,185,120,.26);font-size:28px;transform:translateZ(28px)}
+.bismillah-heading{position:relative;z-index:4;text-align:center;padding:12px 2px;transform:translateZ(38px);max-width:100%}
+.bismillah-arabic{display:block;color:#f5dfaa;font:700 clamp(26px,3.2vw,40px)/1.9 'Amiri',serif;text-shadow:0 3px 19px rgba(226,193,123,.34);white-space:normal}
+.bismillah-translation{display:block;color:#d6c49a;font-size:9px;font-weight:700;letter-spacing:2px;margin-top:8px}
+.bismillah-subtitle{position:relative;z-index:4;color:#e2d1a8;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;transform:translateZ(25px);margin-top:25px}
+.hero-art-3d.is-tilting{box-shadow:0 32px 75px rgba(0,0,0,.42),0 0 35px rgba(215,185,120,.12)}
+/* All major surfaces share subtle dimensional depth. */
 .feature-card,.dua-item,.panel,.stat,.hero-copy{
   transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;
   transition:transform .22s ease,border-color .25s ease,box-shadow .25s ease;
@@ -70,12 +65,10 @@ main{padding:25px 0 60px}.eyebrow{color:var(--gold);font-size:10px;font-weight:7
 .count-btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.28),0 0 22px rgba(215,185,120,.14)}
 @media(max-width:800px){
  .hero-art-3d{min-height:0}
- .art-frame{min-height:0}
+ .hero-art-3d{min-height:230px}
 }
 @media(hover:none),(prefers-reduced-motion:reduce){
  .hero-art-3d{perspective:none}
- .art-frame{transform:none!important;transition:none}
- .art-glow{display:none}
  .feature-card,.dua-item,.panel,.stat,.hero-copy{transform:none!important;transition:none}
 }
 
@@ -106,16 +99,14 @@ footer{padding:25px 0 35px;color:#82948b;font-size:11px;text-align:center;border
 <section class="view active" id="home">
  <div class="hero">
   <div class="hero-copy"><div class="eyebrow">A little light for every day</div><h1>Begin with <span>Bismillah.</span><br>Grow with purpose.</h1><p>A calm space for authentic reminders, meaningful duas and daily dhikr. Learn, reflect, and place your trust in Allah.</p><div class="hero-actions"><button class="btn primary" onclick="showView('duas')">Explore duas <span>→</span></button><button class="btn" onclick="showView('tasbih')">Open Tasbih</button></div></div>
-  <div class="hero-art hero-art-3d" data-tilt>
+  <div class="hero-art hero-art-3d bismillah-panel">
+    <div class="bismillah-ornament" aria-hidden="true">۞</div>
     <div class="bismillah-heading">
       <span class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
       <span class="bismillah-translation">IN THE NAME OF ALLAH, THE MOST MERCIFUL</span>
     </div>
-    <div class="art-frame">
-      <img src="./bismillah-art.png" alt="Bismillah calligraphy — In the name of Allah, the Most Merciful" class="bismillah-art">
-      <div class="art-glow"></div>
-      <div class="art-depth-ring"></div>
-    </div>
+    <div class="bismillah-subtitle">Remember · Reflect · Rely</div>
+  </div>
   </div>
  </div>
  <div class="stats">
@@ -229,18 +220,18 @@ renderDaily();renderDuas();renderHadith();updateTasbih();updateStats();
      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const selectors=['[data-tilt]','.feature-card','.dua-item','.panel','.stat','.hero-copy'];
   document.querySelectorAll(selectors.join(',')).forEach(card=>{
-    const target=card.matches('[data-tilt]')?card.querySelector('.art-frame'):card;
+    const target=card;
     if(!target)return;
     let raf=0;
     card.addEventListener('pointermove',event=>{
       const r=card.getBoundingClientRect();
       const px=(event.clientX-r.left)/r.width;
       const py=(event.clientY-r.top)/r.height;
-      const max=card.matches('[data-tilt]')?12:5;
+      const max=card.matches('[data-tilt]')?10:5;
       const rx=(.5-py)*max, ry=(px-.5)*max;
       cancelAnimationFrame(raf);
       raf=requestAnimationFrame(()=>{
-        target.style.transform=`perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(${card.matches('[data-tilt]')?8:3}px)`;
+        target.style.transform=`perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(${card.matches('[data-tilt]')?5:3}px)`;
         card.classList.add('is-tilting');
       });
     });

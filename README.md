@@ -1,33 +1,21 @@
-# Noor — Dua for Study (GitHub Pages build)
+# Noor — Dua for Study (GitHub Pages V11)
 
-## Upload these files to the ROOT of your GitHub repository
+## Upload these files directly to the ROOT of your GitHub repository
 
 - `index.html`
-- `bismillah-art.png`
 - `icon.svg`
 - `manifest.webmanifest`
 - `sw.js`
+- `README.md`
 
-**Important:** Keep `index.html` and `bismillah-art.png` in the same folder.
-The page loads the artwork with the relative path `./bismillah-art.png`.
-Do not use a Windows temporary path such as `file:///C:/Users/...`.
+The large Bismillah artwork image has been removed from the interface and from the offline asset list. Bismillah remains clearly visible as Arabic text in the hero panel. No separate image file is required.
 
-## Publish with GitHub Pages
-
+## Publish
 1. Extract this ZIP.
-2. Open your GitHub repository.
-3. Upload all five files from inside the extracted folder directly to the repository root (not a nested folder).
-4. Commit the changes.
-5. In repository Settings → Pages, select the branch and `/ (root)` as the publishing source.
-6. Open the published HTTPS GitHub Pages URL.
+2. Upload all files directly to your GitHub repository root.
+3. Commit the changes.
+4. In Settings → Pages, select your publishing branch and `/ (root)`.
+5. Open the HTTPS GitHub Pages site.
 
-After the first successful load, the service worker can cache the app and artwork for offline use.
-
-## Troubleshooting a missing Bismillah image
-
-- Check that the exact filename is `bismillah-art.png` (lowercase).
-- Check that it is next to `index.html`.
-- Check that the repository contains the image at `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/bismillah-art.png`.
-- After updating, hard-refresh the site. If an old cached version remains, close the site and reopen it after the new deployment finishes.
-
-This project uses relative paths so it works when hosted at a GitHub Pages project URL.
+## After replacing a previous build
+If an old version remains visible, hard-refresh the page. The service worker cache was versioned as `noor-dua-study-v11-no-artwork` so the updated layout can replace the previous cached version.
