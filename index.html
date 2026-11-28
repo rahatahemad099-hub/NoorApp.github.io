@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071c1b">
+<meta name="description" content="A calm Islamic companion with daily duas, hadith reminders, dhikr and personal reflection.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Noor — Dua for Study</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#071614;--panel:#0d2421;--panel2:#102c28;--line:rgba(204,178,117,.18);--gold:#d7b978;--gold2:#f1dca8;--mint:#9ed6c3;--text:#f4f0e6;--muted:#aab9b0;--soft:rgba(255,255,255,.045);--shadow:0 22px 70px rgba(0,0,0,.26)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:'DM Sans',system-ui,sans-serif;background:radial-gradient(ellipse at 15% 0%,rgba(39,104,84,.25),transparent 42%),radial-gradient(ellipse at 100% 25%,rgba(154,119,58,.10),transparent 34%),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(30deg,transparent 48%,rgba(215,185,120,.18) 49%,transparent 50%),linear-gradient(150deg,transparent 48%,rgba(215,185,120,.12) 49%,transparent 50%);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1180px,calc(100% - 36px));margin:auto;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 18px;gap:16px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border:1px solid #bfa66d66;border-radius:14px;display:grid;place-items:center;color:var(--gold2);background:linear-gradient(145deg,#173d34,#0b211e);font-size:21px;box-shadow:0 0 30px #d7b97816}.brand strong{display:block;font:600 19px 'Playfair Display',serif;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:2px}.header-right{display:flex;align-items:center;gap:10px}.date-chip,.pill{border:1px solid var(--line);background:#102722a8;color:var(--muted);border-radius:999px;padding:9px 13px;font-size:12px}
+nav{display:flex;gap:7px;padding:7px;border:1px solid var(--line);background:rgba(10,31,27,.82);border-radius:17px;overflow:auto;scrollbar-width:none;position:sticky;top:8px;z-index:20;backdrop-filter:blur(18px);box-shadow:0 10px 35px #0002}nav::-webkit-scrollbar{display:none}.navbtn{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:11px 15px;border-radius:11px;font-size:13px;transition:.2s}.navbtn:hover{color:var(--text);background:#ffffff0a}.navbtn.active{color:#17231c;background:linear-gradient(135deg,var(--gold2),var(--gold));font-weight:700;box-shadow:0 5px 18px #d7b97822}
+main{padding:25px 0 60px}.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin:12px 0 24px}.hero-copy,.hero-art,.panel,.feature-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(19,52,45,.92),rgba(9,28,25,.94));border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-copy{padding:34px}.hero-copy:after{content:"۞";position:absolute;right:20px;bottom:-62px;font-size:230px;color:#d7b9780b;pointer-events:none}.hero h1{font:600 clamp(35px,5vw,58px)/1.05 'Playfair Display',serif;margin:13px 0 12px;max-width:600px}.hero h1 span{color:var(--gold2)}.hero p{color:var(--muted);line-height:1.7;max-width:540px;font-size:14px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:12px;padding:11px 15px;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#d7b97880;background:#ffffff10}.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17251e;border:0;font-weight:700}.hero-art{display:grid;place-items:center;min-height:260px;background:radial-gradient(circle at center,#285c4a 0,#15382f 43%,#0a211d 76%)}.orbit{width:190px;height:190px;border:1px solid #d7b97855;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 65px #d7b97812,inset 0 0 45px #d7b97810;animation:float 7s ease-in-out infinite}.orbit:before,.orbit:after{content:"";position:absolute;inset:13px;border:1px dashed #d7b97855;border-radius:50%}.orbit:after{inset:-12px;border-style:solid;opacity:.35}.orbit span{font:48px 'Amiri',serif;color:var(--gold2);text-shadow:0 0 24px #e6c98b66}.orbit-label{position:absolute;bottom:25px;color:#d9c99f;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+@keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
+
+/* Unified premium 3D depth system across the whole interface */
+.hero-art-3d{
+  perspective:1200px;transform-style:preserve-3d;isolation:isolate;
+  padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;
+  background:radial-gradient(ellipse at 50% 38%,rgba(53,124,94,.34),transparent 58%),linear-gradient(145deg,#102e27,#071c19 82%);
+  transition:box-shadow .35s ease,border-color .35s ease;
+}
+.bismillah-heading{position:relative;z-index:4;text-align:center;padding:1px 4px 3px;transform:translateZ(30px)}
+.bismillah-arabic{display:block;color:#f5dfaa;font:700 clamp(24px,3vw,34px)/1.6 'Amiri',serif;text-shadow:0 2px 14px rgba(226,193,123,.32)}
+.bismillah-translation{display:block;color:#d6c49a;font-size:8px;font-weight:700;letter-spacing:2.1px;margin-top:2px}
+.art-frame{
+  width:100%;position:relative;overflow:hidden;aspect-ratio:485/349;
+  border-radius:17px;transform-style:preserve-3d;border:1px solid rgba(215,185,120,.34);
+  background:#08231d;box-shadow:0 25px 55px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.12);
+  transition:transform .18s ease-out,box-shadow .25s ease;will-change:transform;
+}
+.bismillah-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+  transform:translateZ(1px);filter:saturate(.98) contrast(1.06);
+  user-select:none;-webkit-user-drag:none}
+.art-glow{position:absolute;inset:-35%;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,245,205,.16) 48%,rgba(255,255,255,.025) 53%,transparent 65%);
+  transform:translateX(-55%) rotate(8deg);transition:transform .75s ease;mix-blend-mode:screen}
+.art-depth-ring{position:absolute;width:42%;aspect-ratio:1;left:50%;top:43%;
+  transform:translate(-50%,-50%) translateZ(32px);border:1px solid rgba(230,203,142,.2);
+  border-radius:50%;box-shadow:0 0 35px rgba(215,185,120,.09),inset 0 0 22px rgba(215,185,120,.05);pointer-events:none}
+.hero-art-3d.is-tilting{box-shadow:0 30px 75px rgba(0,0,0,.35),0 0 35px rgba(215,185,120,.09)}
+.hero-art-3d.is-tilting .art-glow{transform:translateX(55%) rotate(8deg)}
+
+/* All major surfaces have the same subtle dimensional language. */
+.feature-card,.dua-item,.panel,.stat,.hero-copy{
+  transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;
+  transition:transform .22s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.feature-card:after,.dua-item:after,.panel:after,.stat:after,.hero-copy:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.055),transparent 34%,transparent 72%,rgba(215,185,120,.035));
+  opacity:.65;transform:translateZ(1px);
+}
+.feature-card:hover,.dua-item:hover,.panel:hover,.stat:hover,.hero-copy:hover{
+  border-color:rgba(215,185,120,.38);
+  box-shadow:0 24px 55px rgba(0,0,0,.30),0 0 24px rgba(215,185,120,.055);
+}
+.navbtn,.btn,.smallbtn,.count-btn{
+  transform:translateZ(0);transition:transform .18s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+}
+.navbtn:hover,.btn:hover,.smallbtn:hover{transform:translateY(-3px) translateZ(8px);box-shadow:0 9px 20px rgba(0,0,0,.22)}
+.btn:active,.smallbtn:active,.count-btn:active{transform:translateY(1px) scale(.98)}
+.count-btn{box-shadow:0 9px 20px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.35)}
+.count-btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.28),0 0 22px rgba(215,185,120,.14)}
+@media(max-width:800px){
+ .hero-art-3d{min-height:0}
+ .art-frame{min-height:0}
+}
+@media(hover:none),(prefers-reduced-motion:reduce){
+ .hero-art-3d{perspective:none}
+ .art-frame{transform:none!important;transition:none}
+ .art-glow{display:none}
+ .feature-card,.dua-item,.panel,.stat,.hero-copy{transform:none!important;transition:none}
+}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}.stat{padding:16px 18px;border:1px solid var(--line);background:#102720bd;border-radius:17px}.stat b{display:block;font:600 24px 'Playfair Display',serif;color:var(--gold2)}.stat span{color:var(--muted);font-size:11px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 13px}.section-head h2{font:600 25px 'Playfair Display',serif;margin:5px 0 0}.section-head p{color:var(--muted);font-size:12px;margin:0}
+.daily-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feature-card{padding:22px;transition:.25s}.feature-card:hover{transform:translateY(-3px);border-color:#d7b97866}.feature-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);font-weight:700}.daytag{font-size:10px;color:var(--gold);border:1px solid var(--line);padding:6px 9px;border-radius:99px}.feature-card h3{font:600 23px 'Playfair Display',serif;margin:18px 0 12px}.arabic{font:30px/1.9 'Amiri',serif;text-align:right;color:var(--gold2);direction:rtl;margin:12px 0}.translit{color:#d3d9d1;font-size:13px;line-height:1.8;font-style:italic}.meaning{border-left:2px solid var(--gold);padding:10px 13px;background:#ffffff06;border-radius:0 10px 10px 0;color:#e1e6dd;font-size:13px;line-height:1.7;margin-top:13px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.meta span{font-size:10px;color:var(--muted);border:1px solid #ffffff14;border-radius:8px;padding:6px 8px}.feature-actions{display:flex;gap:8px;margin-top:16px}.smallbtn{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:8px 11px;font-size:11px}.smallbtn:hover{border-color:#d7b97880}.quote{font:500 17px/1.6 'Playfair Display',serif;color:#f1e8d4;margin:18px 0 12px}.hadith-source{font-size:11px;color:var(--gold);margin-top:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:22px}.panel h3{font:600 21px 'Playfair Display',serif;margin:4px 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.tasbih-display{display:flex;align-items:center;gap:22px;margin-top:18px}.ring{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--progress,0%),#ffffff12 0);position:relative;flex-shrink:0}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#0d2823;border:1px solid var(--line)}.ring-content{z-index:1;text-align:center}.ring-content b{display:block;font:600 34px 'Playfair Display',serif}.ring-content small{color:var(--muted);font-size:10px}.tasbih-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.count-btn{width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));border:0;color:#17251e;font-weight:800;font-size:15px;margin-top:15px}.select,.search,.note{width:100%;border:1px solid var(--line);background:#081d19;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}.note{min-height:110px;resize:vertical;line-height:1.6}.select:focus,.search:focus,.note:focus{border-color:var(--gold)}.library-tools{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.library-tools .search{flex:1;min-width:190px}.duas-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.dua-item{border:1px solid var(--line);background:#102720c9;border-radius:16px;padding:17px}.dua-item h4{font:600 17px 'Playfair Display',serif;margin:0 0 8px}.dua-item .arabic{font-size:25px}.dua-item p{font-size:12px;color:var(--muted);line-height:1.65}.dua-item .meta{margin-bottom:8px}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}
+.journey{display:flex;align-items:center;gap:16px}.journey-number{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;border:1px solid #d7b97877;color:var(--gold2);font:600 26px 'Playfair Display',serif;flex-shrink:0;background:#d7b9780c}.progress{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:20px;transition:width .5s}
+footer{padding:25px 0 35px;color:#82948b;font-size:11px;text-align:center;border-top:1px solid #ffffff10;line-height:1.8}.notice{font-size:11px;color:#a8b5aa;line-height:1.6;margin-top:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f0dfb8;color:#18261e;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;transition:.25s;z-index:99}.toast.show{opacity:1;transform:translate(-50%,0)}.view{display:none}.view.active{display:block;animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{min-height:220px}.daily-grid,.grid2{grid-template-columns:1fr}.duas-list{grid-template-columns:1fr}.hero-copy{padding:26px}.hero-art{min-height:210px}}
+@media(max-width:520px){.shell{width:min(100% - 22px,1180px)}header{padding-top:15px}.date-chip{display:none}.stats{gap:7px}.stat{padding:13px 10px}.stat b{font-size:20px}.stat span{font-size:10px}.navbtn{padding:10px 12px;font-size:12px}.feature-card,.panel{padding:17px}.arabic{font-size:27px}.tasbih-display{gap:14px}.ring{width:120px;height:120px}.hero h1{font-size:39px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="brandmark">۞</div><div><strong>Noor</strong><small>Dua for Study · Islamic companion</small></div></div>
+ <div class="header-right"><div class="date-chip" id="todayDate">Today</div><div class="pill">بِسْمِ اللَّهِ</div></div>
+</header>
+<nav aria-label="Main navigation">
+ <button class="navbtn active" data-view="home">✧ Home</button>
+ <button class="navbtn" data-view="duas">♡ Dua Library</button>
+ <button class="navbtn" data-view="hadith">☼ Hadith</button>
+ <button class="navbtn" data-view="tasbih">◉ Tasbih</button>
+ <button class="navbtn" data-view="journal">✎ Reflection</button>
+</nav>
+<main>
+<section class="view active" id="home">
+ <div class="hero">
+  <div class="hero-copy"><div class="eyebrow">A little light for every day</div><h1>Begin with <span>Bismillah.</span><br>Grow with purpose.</h1><p>A calm space for authentic reminders, meaningful duas and daily dhikr. Learn, reflect, and place your trust in Allah.</p><div class="hero-actions"><button class="btn primary" onclick="showView('duas')">Explore duas <span>→</span></button><button class="btn" onclick="showView('tasbih')">Open Tasbih</button></div></div>
+  <div class="hero-art hero-art-3d" data-tilt>
+    <div class="bismillah-heading">
+      <span class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+      <span class="bismillah-translation">IN THE NAME OF ALLAH, THE MOST MERCIFUL</span>
+    </div>
+    <div class="art-frame">
+      <img src="./bismillah-art.png" alt="Bismillah calligraphy — In the name of Allah, the Most Merciful" class="bismillah-art">
+      <div class="art-glow"></div>
+      <div class="art-depth-ring"></div>
+    </div>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="journeyStat">Day 1</b><span>Your 365-day journey</span></div>
+  <div class="stat"><b id="dhikrStat">0</b><span>Dhikr counted today</span></div>
+  <div class="stat"><b id="savedStat">0</b><span>Saved duas</span></div>
+ </div>
+ <div class="section-head"><div><div class="eyebrow">Your daily reminders</div><h2>Today’s light</h2></div><p id="dayLabel">Day 1 of 365</p></div>
+ <div class="daily-grid">
+  <article class="feature-card" id="dailyDua"></article>
+  <article class="feature-card" id="dailyHadith"></article>
+ </div>
+ <div class="section-head"><div><div class="eyebrow">Keep going, gently</div><h2>Your 365-day journey</h2></div></div>
+ <div class="panel"><div class="journey"><div class="journey-number" id="journeyNumber">1</div><div style="flex:1"><h3 style="margin:0">One day at a time</h3><div class="muted" id="journeyText">Your journey begins today. Return tomorrow for a new daily selection.</div><div class="progress"><i id="journeyProgress"></i></div></div></div><div class="notice">Daily selections are chosen consistently by calendar day. The journey counter starts on your first visit on this device. The current library is a curated collection, not 365 separately authenticated narrations.</div></div>
+ <div class="section-head"><div><div class="eyebrow">A special reminder</div><h2>Place your trust in Allah</h2></div></div>
+ <article class="feature-card" style="border-color:#d7b97866;background:linear-gradient(130deg,#183b31,#102821)">
+  <div class="feature-top"><span class="tag">✦ Qur’anic dua · Tawakkul</span><span class="daytag">At-Tawbah 9:129</span></div>
+  <h3 style="font-size:25px;color:var(--gold2)">Allah is sufficient for me</h3>
+  <div class="arabic" style="font-size:clamp(28px,4vw,38px)">حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ</div>
+  <div class="translit">Hasbiyallāhu lā ilāha illā Huwa, ‘alayhi tawakkaltu, wa Huwa Rabbul-‘Arshil-‘Aẓīm.</div>
+  <div class="meaning"><b>Meaning:</b> Allah is sufficient for me. There is no deity except Him. I rely upon Him, and He is the Lord of the Mighty Throne.</div>
+  <div class="feature-actions"><button class="smallbtn" onclick="copyText('حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ')">Copy Arabic</button><a class="smallbtn" href="https://quran.com/9/129" target="_blank" rel="noopener">Read source ↗</a></div>
+ </article>
+</section>
+<section class="view" id="duas">
+ <div class="section-head"><div><div class="eyebrow">Words to turn to Allah</div><h2>Dua library</h2><p>Browse by purpose, learn the meaning, and save favourites.</p></div></div>
+ <div class="library-tools"><input class="search" id="duaSearch" placeholder="Search dua, purpose or meaning…" aria-label="Search duas"><select class="select" id="purposeFilter" style="max-width:210px"><option value="all">All purposes</option><option>Knowledge</option><option>Ease</option><option>Guidance</option><option>Mercy</option><option>Wellbeing</option><option>Trust in Allah</option></select></div>
+ <div class="duas-list" id="duaList"></div>
+</section>
+<section class="view" id="hadith">
+ <div class="section-head"><div><div class="eyebrow">Prophetic guidance ﷺ</div><h2>Hadith collection</h2><p>Short reminders with collection references and plain-language explanations.</p></div><button class="btn" onclick="showDailyHadith()">↻ Another reminder</button></div>
+ <div id="hadithList" class="duas-list"></div>
+ <p class="notice">Hadith translations and summaries are for learning. Check the cited collection and a qualified teacher for detailed study; numbering can differ between editions.</p>
+</section>
+<section class="view" id="tasbih">
+ <div class="section-head"><div><div class="eyebrow">Remember Allah</div><h2>Digital Tasbih</h2><p>A simple counter to help you keep track of dhikr.</p></div></div>
+ <div class="grid2">
+  <div class="panel"><div class="eyebrow">Choose your dhikr</div><select class="select" id="dhikrSelect" style="margin-top:12px"><option value="سُبْحَانَ اللَّهِ|SubhanAllah">سُبْحَانَ اللَّهِ — SubhanAllah</option><option value="الْحَمْدُ لِلَّهِ|Alhamdulillah">الْحَمْدُ لِلَّهِ — Alhamdulillah</option><option value="اللَّهُ أَكْبَرُ|Allahu Akbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option><option value="أَسْتَغْفِرُ اللَّهَ|Astaghfirullah">أَسْتَغْفِرُ اللَّهَ — Astaghfirullah</option><option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ|Salawat">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ — Salawat</option></select><div class="tasbih-display"><div class="ring" id="tasbihRing"><div class="ring-content"><b id="count">0</b><small>COUNT</small></div></div><div><h3 id="dhikrName">SubhanAllah</h3><div class="muted">Target: <b id="targetLabel">33</b></div><div class="muted" id="tasbihMessage">Take your time and remember Allah.</div></div></div><button class="count-btn" id="countBtn">+ Count dhikr</button><div class="tasbih-controls"><button class="smallbtn" onclick="setTarget(33)">Target 33</button><button class="smallbtn" onclick="setTarget(100)">Target 100</button><button class="smallbtn" onclick="resetCount()">Reset count</button></div></div>
+  <div class="panel"><div class="eyebrow">A gentle reminder</div><h3>Dhikr is more than a number</h3><p class="muted">Use this counter as a personal aid, not as a measure of faith. You can pause whenever you like. Choose the words you want to remember and count at your own pace.</p><div class="meaning" style="margin-top:20px">“Surely in the remembrance of Allah do hearts find comfort.”<br><b>Qur’an · Ar-Ra’d 13:28</b></div><p class="notice">The counter is stored on this device and resets its daily total when your local calendar date changes.</p></div>
+ </div>
+</section>
+<section class="view" id="journal">
+ <div class="section-head"><div><div class="eyebrow">Pause and reflect</div><h2>Daily intention</h2><p>Write a small intention or reflection for today.</p></div></div>
+ <div class="grid2"><div class="panel"><label class="eyebrow" for="intention">My intention today</label><textarea class="note" id="intention" placeholder="Today, I intend to…"></textarea><button class="btn primary" style="margin-top:12px" onclick="saveJournal()">Save reflection</button><div class="notice" id="savedNote">Your reflection stays on this device.</div></div><div class="panel"><div class="eyebrow">A reminder</div><h3>Begin with sincerity</h3><p class="muted">A meaningful day does not need to be perfect. Renew your intention, take a beneficial step, and ask Allah for help.</p><div class="meaning">“Actions are judged by intentions.”<br><b>Sahih al-Bukhari 1; Sahih Muslim 1907</b></div></div></div>
+</section>
+</main>
+<footer>Noor · Dua for Study<br>Built as a personal learning companion. Qur’anic text and hadith references are shown for study; translations are explanatory and should not replace qualified scholarship.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const duas = [
+{id:'d1',title:'Increase me in knowledge',type:'Qur’anic supplication',purpose:'Knowledge',arabic:'رَبِّ زِدْنِي عِلْمًا',translit:'Rabbi zidnī ‘ilmā.',meaning:'My Lord, increase me in knowledge.',source:'Qur’an · Ta-Ha 20:114'},
+{id:'d2',title:'Ease my task and speech',type:'Qur’anic supplication',purpose:'Ease',arabic:'رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي',translit:'Rabbi-shraḥ lī ṣadrī, wa yassir lī amrī, waḥlul ‘uqdatan min lisānī, yafqahū qawlī.',meaning:'My Lord, open my heart, make my task easy, and help my words be understood.',source:'Qur’an · Ta-Ha 20:25–28'},
+{id:'d3',title:'A beneficial knowledge',type:'Prophetic supplication',purpose:'Knowledge',arabic:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا',translit:'Allāhumma innī as’aluka ‘ilman nāfi‘ā.',meaning:'O Allah, I ask You for knowledge that benefits.',source:'Sunan Ibn Majah 925 (reported in the morning supplication)'},
+{id:'d4',title:'Make the difficult easy',type:'Prophetic supplication',purpose:'Ease',arabic:'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا',translit:'Allāhumma lā sahla illā mā ja‘altahu sahlā, wa anta taj‘alul-ḥazna idhā shi’ta sahlā.',meaning:'O Allah, nothing is easy except what You make easy, and You can make difficulty easy if You will.',source:'Ibn Hibban 974; also reported by Ibn al-Sunni'},
+{id:'d5',title:'Good in this life and the next',type:'Qur’anic supplication',purpose:'Wellbeing',arabic:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',translit:'Rabbanā ātinā fid-dunyā ḥasanatan wa fil-ākhirati ḥasanatan wa qinā ‘adhāban-nār.',meaning:'Our Lord, grant us good in this world and good in the Hereafter, and protect us from the Fire.',source:'Qur’an · Al-Baqarah 2:201'},
+{id:'d6',title:'Keep our hearts firm',type:'Prophetic supplication',purpose:'Guidance',arabic:'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',translit:'Yā Muqallibal-qulūb, thabbit qalbī ‘alā dīnik.',meaning:'O Turner of hearts, keep my heart firm upon Your religion.',source:'Jami‘ at-Tirmidhi 2140'},
+{id:'d7',title:'A request for mercy and guidance',type:'Qur’anic supplication',purpose:'Mercy',arabic:'رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا',translit:'Rabbanā ātinā min ladunka raḥmatan wa hayyi’ lanā min amrinā rashadā.',meaning:'Our Lord, grant us mercy from Yourself and guide us rightly through our affair.',source:'Qur’an · Al-Kahf 18:10'},
+{id:'d8',title:'Do not let our hearts deviate',type:'Qur’anic supplication',purpose:'Guidance',arabic:'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً',translit:'Rabbanā lā tuzigh qulūbanā ba‘da idh hadaytanā wa hab lanā min ladunka raḥmah.',meaning:'Our Lord, do not let our hearts deviate after You have guided us, and grant us mercy from Yourself.',source:'Qur’an · Aal ‘Imran 3:8'},
+{id:'d9',title:'Allah does not burden a soul beyond its capacity',type:'Qur’anic supplication',purpose:'Ease',arabic:'رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا',translit:'Rabbanā lā tu’ākhidhnā in nasīnā aw akhṭa’nā.',meaning:'Our Lord, do not hold us accountable if we forget or make a mistake.',source:'Qur’an · Al-Baqarah 2:286 (opening of the supplication)'},
+{id:'d10',title:'Seek refuge from unbeneficial knowledge',type:'Prophetic supplication',purpose:'Knowledge',arabic:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ',translit:'Allāhumma innī a‘ūdhu bika min ‘ilmin lā yanfa‘.',meaning:'O Allah, I seek Your protection from knowledge that does not benefit.',source:'Sahih Muslim 2722'}
+];
+const hadiths = [
+{title:'Actions and intentions',text:'The value of an action is connected to the intention behind it.',meaning:'Begin studying, helping, and worshipping with a sincere intention for Allah.',source:'Sahih al-Bukhari 1; Sahih Muslim 1907'},
+{title:'Seek what benefits you',text:'Be keen for what benefits you, seek Allah’s help, and do not give up.',meaning:'Make a sincere effort, ask Allah for help, and do not become overwhelmed by setbacks.',source:'Sahih Muslim 2664'},
+{title:'Speak what is good',text:'Whoever believes in Allah and the Last Day should speak good or remain silent.',meaning:'Choose words that are kind, truthful, and useful.',source:'Sahih al-Bukhari 6018; Sahih Muslim 47'},
+{title:'Make things easy',text:'Make things easy and do not make them difficult; give glad tidings and do not drive people away.',meaning:'Be gentle with yourself and others while learning and teaching.',source:'Sahih al-Bukhari 69; Sahih Muslim 1734'},
+{title:'The best learn and teach Qur’an',text:'The best among you are those who learn the Qur’an and teach it.',meaning:'Give time to learning the Qur’an and sharing its guidance respectfully.',source:'Sahih al-Bukhari 5027'},
+{title:'Mercy to others',text:'Those who show mercy will be shown mercy by the Most Merciful.',meaning:'Treat people, animals, and all creation with compassion.',source:'Jami‘ at-Tirmidhi 1924; graded hasan sahih by al-Tirmidhi'},
+{title:'A good word is charity',text:'A good word is an act of charity.',meaning:'A kind sentence or encouraging word can be a meaningful good deed.',source:'Sahih al-Bukhari 2989; Sahih Muslim 1009'},
+{title:'The strong believer',text:'The strong believer is better and more beloved to Allah than the weak believer, while there is good in both.',meaning:'Build beneficial strength, keep trying, and rely on Allah without looking down on anyone.',source:'Sahih Muslim 2664'}
+];
+function dayOfYear(d=new Date()){const start=new Date(d.getFullYear(),0,0);return Math.floor((d-start)/86400000)}
+function localDateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function getJourney(){let start=localStorage.getItem('noor-start-date');if(!start){start=localDateKey();localStorage.setItem('noor-start-date',start)}const a=new Date(start+'T00:00:00'),b=new Date(localDateKey()+'T00:00:00');return Math.min(365,Math.max(1,Math.floor((b-a)/86400000)+1))}
+function dailyIndex(arr,offset=0){return (dayOfYear()+offset)%arr.length}
+let todayDua=duas[dailyIndex(duas)],todayHadith=hadiths[dailyIndex(hadiths,3)];
+let saved=JSON.parse(localStorage.getItem('noor-favs')||'[]');
+let count=Number(localStorage.getItem('noor-count')||0),target=Number(localStorage.getItem('noor-target')||33);
+if(localStorage.getItem('noor-count-date')!==localDateKey()){count=0;localStorage.setItem('noor-count','0');localStorage.setItem('noor-count-date',localDateKey())}
+const $=id=>document.getElementById(id);
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='duas')renderDuas();if(name==='hadith')renderHadith()}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDaily(){
+ $('dailyDua').innerHTML=`<div class="feature-top"><span class="tag">♡ Dua of the day</span><span class="daytag">Day ${dayOfYear()+1}</span></div><h3>${todayDua.title}</h3><div class="arabic">${todayDua.arabic}</div><div class="translit">${todayDua.translit}</div><div class="meaning"><b>Hinglish / simple meaning:</b> ${todayDua.meaning}</div><div class="meta"><span>${todayDua.type}</span><span>Purpose: ${todayDua.purpose}</span><span>${todayDua.source}</span></div><div class="feature-actions"><button class="smallbtn" onclick="toggleFav('${todayDua.id}')">${saved.includes(todayDua.id)?'♥ Saved':'♡ Save dua'}</button><button class="smallbtn" onclick="copyText('${todayDua.arabic.replace(/'/g,"\\'")}')">Copy Arabic</button></div>`;
+ $('dailyHadith').innerHTML=`<div class="feature-top"><span class="tag">☼ Hadith of the day</span><span class="daytag">Day ${dayOfYear()+1}</span></div><h3>${todayHadith.title}</h3><div class="quote">“${todayHadith.text}”</div><div class="meaning"><b>Simple reflection:</b> ${todayHadith.meaning}</div><div class="hadith-source">${todayHadith.source}</div><div class="feature-actions"><button class="smallbtn" onclick="showView('hadith')">Explore hadith</button><button class="smallbtn" onclick="showDailyHadith()">↻ Another hadith</button></div>`;
+}
+function showDailyHadith(){const current=hadiths.indexOf(todayHadith);todayHadith=hadiths[(current+1)%hadiths.length];renderDaily();toast('Daily hadith changed for this session')}
+function renderDuas(){const q=$('duaSearch').value.toLowerCase(),p=$('purposeFilter').value;const list=duas.filter(d=>(p==='all'||d.purpose===p)&&[d.title,d.purpose,d.meaning,d.type,d.source].join(' ').toLowerCase().includes(q));$('duaList').innerHTML=list.length?list.map(d=>`<article class="dua-item"><div class="feature-top"><span class="tag">${escapeHtml(d.type)}</span><button class="smallbtn" onclick="toggleFav('${d.id}')">${saved.includes(d.id)?'♥':'♡ Save'}</button></div><h4>${escapeHtml(d.title)}</h4><div class="arabic">${d.arabic}</div><p><i>${escapeHtml(d.translit)}</i></p><p><b>Meaning:</b> ${escapeHtml(d.meaning)}</p><div class="meta"><span>Purpose: ${escapeHtml(d.purpose)}</span><span>${escapeHtml(d.source)}</span></div></article>`).join(''):'<div class="empty">No duas match your search. Try another word or purpose.</div>'}
+function renderHadith(){$('hadithList').innerHTML=hadiths.map((h,i)=>`<article class="dua-item"><div class="tag">HADITH ${String(i+1).padStart(2,'0')}</div><h4 style="margin-top:10px">${escapeHtml(h.title)}</h4><div class="quote">“${escapeHtml(h.text)}”</div><p><b>Reflection:</b> ${escapeHtml(h.meaning)}</p><div class="hadith-source">${escapeHtml(h.source)}</div></article>`).join('')}
+function toggleFav(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('noor-favs',JSON.stringify(saved));renderDaily();renderDuas();updateStats();toast(saved.includes(id)?'Added to favourites':'Removed from favourites')}
+function updateStats(){const day=getJourney();$('journeyStat').textContent=`Day ${day}`;$('journeyNumber').textContent=day;$('dayLabel').textContent=`Day ${day} of 365`;$('journeyProgress').style.width=`${day/365*100}%`;$('journeyText').textContent=day===365?'You have reached day 365. May Allah accept your efforts.':`You are on day ${day}. Come back tomorrow for your next daily selection.`;$('dhikrStat').textContent=count;$('savedStat').textContent=saved.length}
+function updateTasbih(){const value=$('dhikrSelect').value.split('|');$('dhikrName').textContent=value[1];$('count').textContent=count;$('targetLabel').textContent=target;$('tasbihRing').style.setProperty('--progress',`${Math.min(100,count/target*100)}%`);$('tasbihMessage').textContent=count>=target?'Target reached. Alhamdulillah. You can continue or reset.':'Take your time and remember Allah.';$('dhikrStat').textContent=count}
+$('countBtn').addEventListener('click',()=>{count++;localStorage.setItem('noor-count',count);localStorage.setItem('noor-count-date',localDateKey());updateTasbih();updateStats()});
+$('dhikrSelect').addEventListener('change',updateTasbih);
+function setTarget(n){target=n;localStorage.setItem('noor-target',n);updateTasbih()}
+function resetCount(){count=0;localStorage.setItem('noor-count','0');updateTasbih();updateStats()}
+function saveJournal(){localStorage.setItem('noor-journal-'+localDateKey(),$('intention').value);$('savedNote').textContent='Saved for today on this device.';toast('Reflection saved')}
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('Copied to clipboard')).catch(()=>toast('Copy is not available in this browser'))}else{toast('Clipboard is not available in this browser')}}
+let toastTimer;function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
+$('duaSearch').addEventListener('input',renderDuas);$('purposeFilter').addEventListener('change',renderDuas);
+const now=new Date();$('todayDate').textContent=now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+$('intention').value=localStorage.getItem('noor-journal-'+localDateKey())||'';
+renderDaily();renderDuas();renderHadith();updateTasbih();updateStats();
+
+// Shared 3D pointer tilt for the artwork and all key cards/panels.
+// It is disabled on touch devices and when reduced motion is requested.
+(function initGlobal3D(){
+  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+     window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const selectors=['[data-tilt]','.feature-card','.dua-item','.panel','.stat','.hero-copy'];
+  document.querySelectorAll(selectors.join(',')).forEach(card=>{
+    const target=card.matches('[data-tilt]')?card.querySelector('.art-frame'):card;
+    if(!target)return;
+    let raf=0;
+    card.addEventListener('pointermove',event=>{
+      const r=card.getBoundingClientRect();
+      const px=(event.clientX-r.left)/r.width;
+      const py=(event.clientY-r.top)/r.height;
+      const max=card.matches('[data-tilt]')?12:5;
+      const rx=(.5-py)*max, ry=(px-.5)*max;
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(()=>{
+        target.style.transform=`perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(${card.matches('[data-tilt]')?8:3}px)`;
+        card.classList.add('is-tilting');
+      });
+    });
+    const reset=()=>{
+      cancelAnimationFrame(raf);
+      target.style.transform='';
+      card.classList.remove('is-tilting');
+    };
+    card.addEventListener('pointerleave',reset);
+    card.addEventListener('pointercancel',reset);
+  });
+})();
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
